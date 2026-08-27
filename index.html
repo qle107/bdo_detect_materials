@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&amp;family=Cinzel:wght@500;600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<title>BDO Harmony Draught Crafting Suite</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<div class="brand">
+<img alt="" class="brand-emblem" src="assets/ui/production.webp"/>
+<div>
+<h1>BDO HARMONY</h1>
+<h2>ELIXIR &amp; DRAUGHT PLANNER</h2>
+</div>
+</div>
+<div class="topbar-tools">
+<div class="server-badge"><span class="server-globe">◉</span><span>SV SEA</span></div>
+<nav class="tabs" id="tabs">
+<button class="tab" data-view="dashboard"><img alt="" src="assets/ui/dashboard.webp"/><span>Dashboard</span></button>
+<button class="tab" data-view="elixirs"><img alt="" src="assets/ui/elixir-planner.webp"/><span>Elixir Planner</span></button>
+<button class="tab" data-view="raw"><img alt="" src="assets/ui/storage.webp"/><span>Storage</span></button>
+<button class="tab" data-view="scanner"><img alt="" src="assets/ui/scan.webp"/><span>Scan</span></button>
+<button class="tab active" data-view="recipes"><img alt="" src="assets/ui/recipe-book.webp"/><span>Recipe Book</span></button>
+<button class="tab" data-view="guide"><img alt="" src="assets/ui/guide.webp"/><span>Guide</span></button>
+</nav>
+</div>
+<div class="header-status-strip">
+<div class="header-status-item"><img alt="" src="assets/ui/dashboard.webp"/><span>Harmony Target</span><strong id="headerHarmonyTarget">0</strong></div>
+<i></i>
+<div class="header-status-item"><img alt="" src="assets/ui/storage.webp"/><span>Storage</span><strong id="headerStorageReady">0%</strong></div>
+<i></i>
+<div class="header-status-item"><img alt="" src="assets/ui/elixir-planner.webp"/><span>Elixir</span><strong id="headerElixirReady">0%</strong></div>
+<i></i>
+<div class="header-status-item"><img alt="" src="assets/ui/scan.webp"/><span>Scan</span><strong id="headerScanReady">50/50</strong></div>
+</div></header>
+<main>
+<section class="view" id="dashboard-view">
+<div class="dashboard-v24">
+<section class="panel special-selector-panel">
+<div class="special-panel-head">
+<div>
+<div class="panel-title borderless">HARMONY SPECIAL</div>
+<p>Select the Harmony variant you want to plan. Variant selection is saved locally.</p>
+</div>
+<div class="special-legend"><span><i class="legend-dot normal"></i>Normal</span><span><i class="legend-dot immortal"></i>Immortal</span></div>
+</div>
+<div class="harmony-special-grid" id="harmonySpecialGrid"><button class="harmony-special-card tone-base" data-harmony-special="base-normal" type="button"><img alt="" src="assets/harmony-special/harmony.webp"/><span>Harmony Draught</span><small class="normal-tag">NORMAL</small></button><button class="harmony-special-card tone-base is-immortal" data-harmony-special="base-immortal" type="button"><img alt="" src="assets/harmony-special/immortal-harmony.webp"/><span>Immortal: Harmony Draught</span><small class="immortal-tag">IMMORTAL</small></button><button class="harmony-special-card tone-human" data-harmony-special="human-normal" type="button"><img alt="" src="assets/harmony-special/human.webp"/><span>[Party] Harmony Draught – Human</span><small class="normal-tag">NORMAL</small></button><button class="harmony-special-card tone-human is-immortal" data-harmony-special="human-immortal" type="button"><img alt="" src="assets/harmony-special/immortal-human.webp"/><span>[Party] Immortal: Harmony Draught – Human</span><small class="immortal-tag">IMMORTAL</small></button><button class="harmony-special-card tone-demihuman" data-harmony-special="demihuman-normal" type="button"><img alt="" src="assets/harmony-special/demihuman.webp"/><span>[Party] Harmony Draught – Demihuman</span><small class="normal-tag">NORMAL</small></button><button class="harmony-special-card tone-demihuman is-immortal" data-harmony-special="demihuman-immortal" type="button"><img alt="" src="assets/harmony-special/immortal-demihuman.webp"/><span>[Party] Immortal: Harmony Draught – Demihuman</span><small class="immortal-tag">IMMORTAL</small></button><button class="harmony-special-card tone-kamasylvia" data-harmony-special="kamasylvia-normal" type="button"><img alt="" src="assets/harmony-special/kamasylvia.webp"/><span>[Party] Harmony Draught – Kamasylvia</span><small class="normal-tag">NORMAL</small></button><button class="harmony-special-card tone-kamasylvia is-immortal" data-harmony-special="kamasylvia-immortal" type="button"><img alt="" src="assets/harmony-special/immortal-kamasylvia.webp"/><span>[Party] Immortal: Harmony Draught – Kamasylvia</span><small class="immortal-tag">IMMORTAL</small></button><button class="harmony-special-card tone-edania" data-harmony-special="edania-normal" type="button"><img alt="" src="assets/harmony-special/edania.webp"/><span>[Party] Harmony Draught – Edania</span><small class="normal-tag">NORMAL</small></button><button class="harmony-special-card tone-edania is-immortal" data-harmony-special="edania-immortal" type="button"><img alt="" src="assets/harmony-special/immortal-edania.webp"/><span>[Party] Immortal: Harmony Draught – Edania</span><small class="immortal-tag">IMMORTAL</small></button></div>
+</section>
+<div class="progress-strip dashboard-readiness">
+<div class="progress-card"><div class="progress-head"><span>Draught readiness</span><strong id="draughtProgressText">0%</strong></div><div class="progress-track"><i id="draughtProgressBar"></i></div></div>
+<div class="progress-card"><div class="progress-head"><span>Storage readiness</span><strong id="storageProgressText">0%</strong></div><div class="progress-track"><i id="storageProgressBar"></i></div></div>
+<div class="progress-card"><div class="progress-head"><span>Elixir readiness</span><strong id="elixirProgressText">0%</strong></div><div class="progress-track"><i id="elixirProgressBar"></i></div></div>
+</div>
+<div class="dashboard-primary-grid">
+<article class="panel harmony-output-panel">
+<div class="panel-title"><img alt="" src="assets/harmony-special/harmony.webp"/><span>HARMONY OUTPUT</span></div>
+<div class="harmony-output-content">
+<div class="harmony-bottle-wrap"><img alt="Harmony Draught" id="selectedHarmonyImage" src="assets/harmony-special/human.webp"/></div>
+<div class="harmony-output-copy">
+<span class="eyebrow">Selected Harmony</span>
+<h3 id="selectedHarmonyName">Harmony Draught – Human</h3>
+<span class="selected-mode-pill" id="selectedHarmonyMode">NORMAL</span>
+<div class="output-number"><span>Expected Output</span><strong id="kpiOutput">100</strong><small>DRAUGHT</small></div>
+</div>
+</div>
+<div class="harmony-output-meta">
+<div><span>Base Price</span><strong id="selectedHarmonyBasePrice">—</strong><small>silver</small></div>
+<div><span>In Stock</span><strong id="selectedHarmonyStock">0</strong><small>draught</small></div>
+<div><span>Variant Type</span><strong id="selectedHarmonyVariant">PARTY / HUMAN</strong><small id="selectedHarmonyRegion">Human</small></div>
+</div><div class="target-control-row">
+<label>Harmony target <input id="targetInput" min="0" type="number" value="100"/></label>
+<div class="target-meta">Target <strong id="kpiTarget">100</strong></div>
+</div>
+</article>
+<article class="panel cost-focus-panel">
+<div class="panel-title"><img alt="" src="assets/ui/cost.webp"/><span>COST / HARMONY</span></div>
+<div class="cost-focus-body">
+<span>Total Material Cost</span>
+<img alt="" class="metric-icon" src="assets/ui/cost.webp"/><strong class="total-cost-number" id="kpiCost">0</strong>
+<div class="cost-divider"></div>
+<span>Cost / Harmony</span>
+<img alt="" class="metric-icon" src="assets/ui/cost.webp"/><strong class="cost-per-number" id="kpiCostPer">0</strong>
+</div>
+<div class="summary-list compact-summary" id="costSummary"></div>
+</article>
+<article class="panel workshop-panel">
+<div class="panel-title"><img alt="" src="assets/ui/workshop.webp"/><span>ALCHEMY WORKSHOP</span></div>
+<div class="workshop-status"><img alt="" src="assets/ui/workshop.webp"/><div><span>WORKSHOP STATUS</span><strong>ACTIVE</strong><small>Planning engine ready</small></div></div>
+<div class="form-list workshop-form">
+<label>Batch (10 Harmony) <input disabled="" id="batchDisplay" type="number" value="10"/></label>
+<label>Avg output / craft <input id="avgOutputInput" min="0.1" step="0.1" type="number" value="2.5"/></label>
+<label>Market tax (%) <input id="taxInput" max="100" min="0" step="0.1" type="number" value="30"/></label>
+<label>Harmony market price <input id="dashboardHarmonyPriceInput" min="0" type="number" value="0"/></label>
+<label>Blue Reagent price <input id="bluePriceInput" min="0" type="number" value="50000"/></label>
+</div>
+<button class="ghost-btn full-btn" data-open-view="elixirs" type="button">Open Elixir Planner</button>
+</article>
+</div>
+<div class="dashboard-bottom-grid"><section class="panel harmony-component-panel">
+<div class="panel-title"><img alt="" src="assets/ui/elixir-planner.webp"/><span>HARMONY COMPONENT</span><small>5 draughts required for the current Harmony target</small></div>
+<div class="harmony-component-grid" id="harmonyComponentGrid"></div>
+<div aria-hidden="true" class="compat-hidden">
+<table id="shortageTable"></table><div id="rawSummary"></div>
+<table id="draughtTable"></table><table id="blueSummaryTable"></table><div id="overviewSummary"></div>
+<span id="kpiShortage">0</span>
+</div>
+</section><section class="production-summary-bar">
+<div class="production-summary-title"><img alt="" src="assets/ui/production.webp"/><div><span>PRODUCTION</span><strong>SUMMARY</strong></div></div>
+<div><span>Total Craftable</span><strong id="dashCraftable">0</strong><small>draught</small></div>
+<div><span>Total Cost</span><strong id="dashTotalCost">0</strong><small>silver</small></div>
+<div><span>Cost / Harmony</span><strong class="positive" id="dashCostPer">0</strong><small>silver</small></div>
+<div><span>Est. Output Value</span><strong id="dashOutputValue">0</strong><small>silver</small></div>
+<div><span>Est. Profit</span><strong id="dashProfit">0</strong><small>after tax</small></div>
+<button class="production-cta" id="startProductionBtn" type="button"><img alt="" src="assets/ui/elixir-planner.webp"/><span>START PRODUCTION</span></button>
+</section></div>
+
+</div>
+</section>
+<section class="view" id="elixirs-view">
+<div class="page-head">
+<div><h3>Elixir Planner</h3><p>Green / Blue inventory and required alchemy attempts.</p></div>
+<button class="ghost-btn" id="resetElixirs">Reset Elixir Stock</button>
+</div>
+<div class="planner-optional-note"><span class="optional-badge">OPTIONAL</span><strong>Blue Elixir</strong> improves planning efficiency but is not required for the base green-elixir path.</div>
+<div class="elixir-groups" id="elixirGroups"></div>
+</section>
+<section class="view" id="raw-view">
+<div class="page-head storage-page-head">
+<div class="storage-title-wrap"><img alt="" src="assets/ui/storage.webp"/><div><h3>Storage</h3><p>Manage raw materials, alchemy intermediates, elixirs and draughts in one synced Storage.</p></div></div>
+<button class="ghost-btn" id="resetRaw">Reset Storage</button>
+</div>
+<div class="storage-hero-stats">
+<div class="storage-stat-card"><img alt="" src="assets/ui/storage.webp"/><div><span>Total Items</span><strong id="storageCount">0</strong><small>types</small></div></div>
+<div class="storage-stat-card"><img alt="" src="assets/ui/elixir-planner.webp"/><div><span>Total In Stock</span><strong id="storageUnits">0</strong><small>items</small></div></div>
+<div class="storage-stat-card"><img alt="" src="assets/ui/cost.webp"/><div><span>Total Market Value</span><strong id="storageMarketValue">0</strong><small>silver</small></div></div>
+<div class="storage-stat-card"><img alt="" src="assets/ui/production.webp"/><div><span>Need Coverage</span><strong id="storageCoverage">0%</strong><small>for current plan</small></div></div>
+</div>
+<div class="storage-layout-v26">
+<aside class="storage-sidebar">
+<section class="panel storage-category-panel">
+<div class="panel-title"><span>CATEGORIES</span></div>
+<div class="raw-category-list" id="rawCategoryList"></div>
+</section>
+<section class="panel storage-filter-panel">
+<div class="panel-title"><span>FILTER</span></div>
+<div class="storage-filter-body">
+<div class="search-box"><span>⌕</span><input id="rawSearch" placeholder="Search Storage..." type="search"/></div>
+<div class="filter-group storage-filter-buttons" id="rawFilters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="shortage">Shortage</button>
+<button class="filter-btn" data-filter="stock">In stock</button>
+<button class="filter-btn" data-filter="no-price">No price</button>
+</div>
+<div class="storage-filter-note"><span id="storageShortCount">0</span> shortage · <span id="storageNoPriceCount">0</span> missing price</div>
+</div>
+</section>
+</aside>
+<section class="panel storage-main-panel">
+<div class="storage-table-headline"><div><span>ALL STORAGE ITEMS</span><small>One Storage source of truth for the full Harmony crafting chain.</small></div><div class="storage-result"><strong id="rawResultCount">0</strong> shown</div></div>
+<div class="table-wrap large storage-table-wrap"><table id="rawTable"></table></div>
+<div class="storage-pagination">
+<label>Rows <select id="rawPageSize"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label>
+<div id="rawPager"></div><span id="rawPageInfo"></span>
+</div>
+</section>
+</div>
+</section><section class="view" id="scanner-view"><div class="page-head scan-page-head"><div><h3>Scan &amp; Learn</h3><p>Capture Storage, lock the precision grid, scan item + quantity, review, then Apply.</p></div><div class="scanner-ready-badge" id="scannerReadyBadge">REFERENCE LIBRARY · CHECKING…</div></div><div class="ocr-grid">
+<div class="panel ocr-panel">
+<div class="panel-title">SCAN &amp; LEARN · STORAGE IMPORT</div>
+<div class="ocr-controls quick-primary-controls">
+<label class="file-picker">
+<span>Select Grid Image</span>
+<input accept="image/*" id="ocrImageInput" type="file"/>
+</label>
+<button class="ghost-btn primary-capture" id="captureScreenBtn">Capture</button>
+<button class="ghost-btn quick-scan-btn" disabled="" id="useCropBtn">Quick Scan+</button>
+<button class="ghost-btn jump-grid-btn" id="jumpToGridBtn">↓ Jump to Grid</button>
+<span class="grid-lock-state" id="gridLockStateBadge">GRID UNLOCKED</span>
+<button class="ghost-btn" disabled="" id="retakeScreenBtn">Retake</button>
+<button class="ghost-btn" id="applyOcrBtn">Apply</button>
+<label class="toggle-row">
+<input checked="" id="ocrReplaceMode" type="checkbox"/>
+<span>Replace current stock</span>
+</label>
+</div>
+<details class="advanced-scan-tools">
+<summary>More tools</summary>
+<div class="ocr-controls advanced-controls-row">
+<button class="ghost-btn" disabled="" id="freezeScreenBtn">Freeze Frame</button>
+<button class="ghost-btn" disabled="" id="reselectGridBtn">Re-select Grid</button>
+<button class="ghost-btn" id="runOcrBtn">Full Image OCR</button>
+<button class="ghost-btn primary-recognize" id="recognizeIconsBtn">Recognize Only</button>
+<button class="ghost-btn" id="previewGridBtn">Preview Slots</button>
+<button class="ghost-btn" id="scanCellQtyBtn">Qty OCR v2</button>
+<button class="ghost-btn" id="clearAdaptiveBtn">Clear Added Learning</button>
+<button class="ghost-btn" id="clearScreenshotQueueBtn">Clear Screenshot Queue</button>
+</div>
+<details class="reference-debug-tools">
+<summary>Reference Debug · 50/50</summary>
+<div class="reference-debug-note">Debug only. Normal scan flow does not require opening this section.</div>
+<div class="reference-debug-actions">
+<label class="file-picker screenshot-learn-picker">
+<span>＋ Add Tooltip Screenshots</span>
+<input accept="image/*" id="tooltipScreenshotInput" multiple="" type="file"/>
+</label>
+</div>
+<details class="screenshot-learning-panel" id="screenshotLearningPanel">
+<summary>
+<span>SCREENSHOT LEARNING QUEUE</span>
+<strong id="screenshotQueueSummary">No screenshots yet</strong>
+</summary>
+<div class="screenshot-learning-note">Upload tooltip screenshots like the ones you provided in chat. The app OCRs the item name, crops the tooltip icon, and stores it as a trusted reference automatically when the name is clear.</div>
+<div class="screenshot-learning-list" id="screenshotLearningList"></div>
+</details>
+<details class="learning-status-panel" id="learningStatusPanel">
+<summary>
+<span>REFERENCE STATUS</span>
+<strong id="learningStatusSummary">Checking 50 references…</strong>
+</summary>
+<div class="learning-status-toolbar">
+<div class="learning-status-filters" id="learningStatusFilters">
+<button class="learning-filter-btn active" data-learning-filter="all">All <b id="learningAllCount">50</b></button>
+<button class="learning-filter-btn" data-learning-filter="pretrained">✓ Pretrained <b id="learningLearnedCount">0</b></button>
+<button class="learning-filter-btn" data-learning-filter="added">＋ Added <b id="learningAddedCount">0</b></button>
+<button class="learning-filter-btn" data-learning-filter="review">● Needs review <b id="learningPendingMatCount">0</b></button>
+<button class="learning-filter-btn" data-learning-filter="missing">○ Missing ref <b id="learningMissingCount">50</b></button>
+</div>
+<input id="learningStatusSearch" placeholder="Find material..." type="search"/>
+</div>
+<div class="learning-progress-track"><i id="learningProgressBar"></i></div>
+<div class="learning-status-list" id="learningStatusList"></div>
+</details>
+<details class="reference-rebuild-panel" id="referenceRebuildPanel">
+<summary>
+<span>REFERENCE REBUILD PREVIEW</span>
+<strong id="referenceRebuildSummary">CHECKING 50…</strong>
+</summary>
+<div class="reference-rebuild-note" id="referenceRebuildNote">Foreground references are already rebuilt. This panel is debug-only.</div>
+<div class="reference-rebuild-legend"><span>RAW</span><span>→</span><span>FOREGROUND</span><span>MASK</span></div>
+<div class="reference-rebuild-grid" id="referenceRebuildGrid"></div>
+</details>
+</details>
+</details>
+<div class="ocr-status" id="ocrStatus">Select an image, or click Capture to choose the BDO window / monitor. The app will auto-crop and snap to the 9×10 storage slot pattern.</div>
+<div class="screen-capture-box" hidden="" id="screenCaptureBox">
+<div class="camera-head">
+<span>SCREEN CAPTURE · SNIP MODE</span>
+<small id="screenCaptureInfo">Choose the BDO window / monitor, then freeze a frame.</small>
+</div>
+<div class="screen-stage" id="screenStage">
+<video autoplay="" id="screenVideo" muted="" playsinline=""></video>
+<div class="crop-editor" hidden="" id="cropEditor">
+<canvas hidden="" id="screenOriginalCanvas"></canvas>
+<canvas id="screenCropCanvas"></canvas>
+<div class="crop-hint">Drag around ONLY the item squares — the gold 9×10 overlay must line up with the Storage slots</div>
+</div>
+</div>
+</div>
+<div class="locked-grid-box" hidden="" id="lockedGridBox">
+<div class="camera-head">
+<span>LOCKED GRID CROP</span>
+<small id="lockedGridInfo">9 × 10 auto-snap · every box must contain one Storage slot.</small>
+<span class="grid-fit-badge" id="gridFitBadge">GRID FIT —</span>
+</div>
+<div class="locked-grid-stage">
+<canvas id="lockedGridCanvas"></canvas>
+</div>
+<div class="grid-tuning-panel precision-grid-panel" id="gridTuningPanel">
+<div class="grid-tuning-head">
+<span>PRECISION GRID · X/Y + LINE EDIT</span>
+<strong id="gridTuneSummary">X 100% · Y 100% · Δ 0/0</strong>
+</div>
+<div class="precision-grid-controls">
+<label><span>X Scale</span><strong id="gridScaleXValue">100%</strong><input id="gridScaleXSlider" max="108" min="92" step="0.25" type="range" value="100"/></label>
+<label><span>Y Scale</span><strong id="gridScaleYValue">100%</strong><input id="gridScaleYSlider" max="108" min="92" step="0.25" type="range" value="100"/></label>
+<label><span>X Offset</span><strong id="gridOffsetXValue">0.0%</strong><input id="gridOffsetXSlider" max="8" min="-8" step="0.1" type="range" value="0"/></label>
+<label><span>Y Offset</span><strong id="gridOffsetYValue">0.0%</strong><input id="gridOffsetYSlider" max="8" min="-8" step="0.1" type="range" value="0"/></label>
+</div>
+<div class="grid-tuning-row precision-grid-actions">
+<button class="ghost-btn" id="precisionDetectBtn">✦ Precision Detect</button>
+<button class="ghost-btn active" id="gridLineEditBtn">✥ Line Edit ON</button>
+<button class="ghost-btn" id="gridResetLinesBtn">Reset Lines</button>
+<button class="ghost-btn" id="gridTuneResetBtn">Reset X/Y</button>
+<button class="ghost-btn" id="gridTuneResetAllBtn">Reset All</button>
+</div>
+<div class="grid-diagnostics" id="gridDiagnostics">
+<span class="diag-dot good"></span> strong border
+<span class="diag-dot medium"></span> usable
+<span class="diag-dot bad"></span> weak
+<span class="diag-help">Drag any gold/colored grid line directly on the preview. Outer lines can move too.</span>
+</div>
+<div class="grid-tuning-note">Ưu tiên: Precision Detect → chỉnh X/Y Scale + Offset → kéo riêng line bị lệch. Không cần ép toàn grid bằng một Scale nữa.</div>
+</div>
+<div class="locked-grid-warning" id="lockedGridWarning"></div>
+</div>
+<div class="icon-scan-box">
+<div class="icon-scan-title">MASTER SCAN LIBRARY · <span id="activeScanLibraryCount">115</span> ACTIVE</div>
+<div class="icon-scan-controls">
+<button class="ghost-btn primary-recognize" id="recognizeIconsBtnLibrary">Recognize Only</button>
+<button class="ghost-btn" id="previewGridBtnLibrary">Preview Grid</button>
+<button class="ghost-btn" id="scanCellQtyBtnLibrary">Qty OCR v2</button>
+<label>Columns
+                  <input class="tiny-input" id="iconGridCols" max="20" min="1" type="number" value="9"/>
+</label>
+<label>Rows
+                  <input class="tiny-input" id="iconGridRows" max="30" min="1" type="number" value="10"/>
+</label>
+<label>Auto-apply ≥
+                  <input class="tiny-input" id="iconAutoThreshold" max="99" min="50" type="number" value="90"/> %
+                </label>
+<label class="toggle-row">
+<input checked="" id="autoApplyIconMatches" type="checkbox"/>
+<span>Auto apply confident + unique matches only</span>
+</label>
+</div>
+<details class="grid-calibrator">
+<summary>Grid Calibrator · fix cell alignment before recognition</summary>
+<div class="grid-calibrator-controls">
+<label>Left <input class="tiny-input grid-cal-input" id="gridInsetLeft" max="25" min="0" step="0.5" type="number" value="0"/>%</label>
+<label>Right <input class="tiny-input grid-cal-input" id="gridInsetRight" max="25" min="0" step="0.5" type="number" value="0"/>%</label>
+<label>Top <input class="tiny-input grid-cal-input" id="gridInsetTop" max="25" min="0" step="0.5" type="number" value="0"/>%</label>
+<label>Bottom <input class="tiny-input grid-cal-input" id="gridInsetBottom" max="25" min="0" step="0.5" type="number" value="0"/>%</label>
+<label>Icon top <input class="tiny-input grid-cal-input" id="iconCropTop" max="35" min="0" step="1" type="number" value="4"/>%</label>
+<label>Icon bottom cut <input class="tiny-input grid-cal-input" id="iconCropBottom" max="60" min="10" step="1" type="number" value="28"/>%</label>
+<button class="ghost-btn" id="resetGridCalBtn">Reset Grid</button>
+</div>
+<div class="grid-calibrator-help">The selected crop itself is now treated as the grid. Auto-detect is disabled. Use these margins only for tiny edge corrections after the gold overlay already lines up.</div>
+</details>
+<div class="scan-library-overview">
+<div class="scan-library-stats" id="scanLibraryStats"></div>
+<div class="scan-scope-head"><span>SCAN SCOPE</span><small>Limit candidates for better precision, or use All.</small></div>
+<div class="scan-scope-buttons">
+<button class="active" data-scan-scope="all" type="button">All</button>
+<button data-scan-scope="materials" type="button">Materials</button>
+<button data-scan-scope="elixir" type="button">Elixirs</button>
+<button data-scan-scope="draught" type="button">Draughts</button>
+<button data-scan-scope="harmony" type="button">Harmony</button>
+</div>
+</div>
+<div class="icon-library-status ok" id="iconLibraryStatus">Preparing Master Scan Library…</div>
+<div class="icon-scan-help">
+                Your current storage screenshot is arranged as 9 columns × 10 rows.
+                New Elixir / Draught / Harmony references are available in the Master Library. Use Scan Scope when you want fewer look-alike candidates.
+              </div>
+<details class="material-library-details">
+<summary>Browse Scan Library <span id="libraryCountBadge">115</span></summary>
+<div class="material-library-toolbar">
+<input id="librarySearch" placeholder="Search library..." type="search"/>
+<span id="libraryVisibleCount">115 items</span>
+</div>
+<div class="material-library-grid" id="materialLibraryGrid"></div>
+</details>
+</div>
+<div class="ocr-preview-wrap">
+<img alt="" hidden="" id="ocrPreview"/>
+</div>
+<div class="ocr-text-wrap">
+<label>OCR text / manual paste</label>
+<textarea id="ocrText" placeholder="OCR result will appear here. You can also paste text manually, e.g.
+Ash Sap 168000
+Birch Sap 32000"></textarea>
+</div>
+<div class="ocr-actions">
+<button class="ghost-btn" id="parseOcrBtn">Parse Text</button>
+<button class="ghost-btn" id="clearOcrBtn">Clear OCR</button>
+<small>Tip: nếu ảnh chỉ có icon + số lượng, app sẽ đọc số trước rồi cho bạn chọn material ở bảng bên phải.</small>
+</div>
+</div>
+<div class="panel ocr-preview-panel">
+<div class="panel-title">OCR MATCH PREVIEW</div>
+<div class="ocr-match-summary" id="ocrMatchSummary">No matches yet.</div>
+<div class="table-wrap ocr-match-wrap"><table id="ocrMatchTable"></table></div>
+</div>
+</div></section>
+<section class="view" id="profit-view">
+<div class="page-head">
+<div>
+<h3>Profit Calculator</h3>
+<p>Ước tính lợi nhuận khi bán Harmony Draught trên Central Market.</p>
+</div>
+</div>
+<div class="profit-layout">
+<div class="panel profit-input-panel">
+<div class="panel-title">MARKET INPUT</div>
+<div class="form-list">
+<label>Harmony market price
+                <input id="harmonyPriceInput" min="0" type="number" value="0"/>
+</label>
+<label>Market tax (%)
+                <input id="profitTaxInput" max="100" min="0" step="0.1" type="number" value="30"/>
+</label>
+<label>Harmony to sell
+                <input id="sellQtyInput" min="0" type="number" value="100"/>
+</label>
+</div>
+<div class="profit-note" data-tip="Revenue after tax = Sale Price × Qty × (1 - tax%). Cost uses the current material shortage cost.">
+              ⓘ Profit dùng chi phí hiện tại từ Storage.
+            </div>
+</div>
+<div class="profit-cards">
+<article class="profit-card"><span>GROSS REVENUE</span><strong id="profitGross">0</strong><small>silver</small></article>
+<article class="profit-card"><span>AFTER TAX</span><strong id="profitNet">0</strong><small>silver</small></article>
+<article class="profit-card"><span>CRAFT COST</span><strong id="profitCost">0</strong><small>silver</small></article>
+<article class="profit-card accent"><span>EXPECTED PROFIT</span><strong id="profitExpected">0</strong><small>silver</small></article>
+<article class="profit-card"><span>PROFIT / HARMONY</span><strong id="profitPer">0</strong><small>silver</small></article>
+<article class="profit-card"><span>MARGIN</span><strong id="profitMargin">0%</strong><small>after tax</small></article>
+</div>
+</div>
+<div class="panel profit-breakdown-panel">
+<div class="panel-title">PROFIT BREAKDOWN</div>
+<div class="profit-visual">
+<div class="profit-meter">
+<div class="profit-meter-head"><span>Cost</span><span>Profit</span></div>
+<div class="profit-meter-track">
+<i id="profitCostBar"></i><b id="profitGainBar"></b>
+</div>
+</div>
+<div class="summary-list" id="profitBreakdown"></div>
+</div>
+</div>
+</section>
+<section class="view active" id="recipes-view">
+<div class="page-head recipe-page-head kb-page-head">
+<div><h3>Recipe Book <span class="kb-title-badge">KNOWLEDGE BASE · DEMO</span></h3><p>Browse recipes normally, then click an item to inspect its crafting context.</p></div>
+</div>
+<div class="kb-shell">
+<aside class="panel kb-sidebar">
+  <div class="panel-title borderless">BROWSE KNOWLEDGE</div>
+  <label class="kb-side-search"><span>⌕</span><input id="kbSideSearch" type="search" placeholder="Search items..."/></label>
+  <div class="kb-side-tabs">
+    <button class="active" data-kb-jump="elixirs" type="button">Elixirs</button>
+    <button data-kb-jump="draughts" type="button">Draughts</button>
+    <button data-kb-jump="harmony" type="button">Harmony</button>
+  </div>
+  <div class="kb-side-block"><span>KNOWLEDGE FILTERS</span>
+    <button data-kb-filter="upgrade" type="button">↗ Has higher grade</button>
+    <button data-kb-filter="used" type="button">◇ Used in recipes</button>
+    <button data-kb-filter="stock" type="button">▣ In my Storage</button>
+    <button data-kb-filter="clear" type="button">× Clear filter</button>
+  </div>
+  <div class="kb-side-block"><span>QUICK JUMP</span>
+    <button data-kb-query="Human" type="button">Human</button>
+    <button data-kb-query="Demihuman" type="button">Demihuman</button>
+    <button data-kb-query="Kamasylvia" type="button">Kamasylvia</button>
+    <button data-kb-query="Edania" type="button">Edania</button>
+  </div>
+  <div class="kb-side-hint">Demo scope: navigation, knowledge detail, storage context and cross-recipe links. Favorites/notes are visual-only for now.</div>
+</aside>
+
+<div class="kb-library-column">
+  <div class="recipe-library-toolbar panel kb-toolbar">
+    <div class="recipe-library-tabs" id="recipeLibraryTabs">
+      <button class="active" data-recipe-tab="elixirs" type="button">Elixirs</button>
+      <button data-recipe-tab="draughts" type="button">Draughts</button>
+      <button data-recipe-tab="harmony" type="button">Harmony Special</button>
+    </div>
+    <div class="recipe-search-wrap"><span>⌕</span><input id="recipeSearch" placeholder="Search item, ingredient, draught, use..." type="search"/></div>
+  </div>
+  <div class="recipe-library-pane active" data-recipe-pane="elixirs"><div class="recipe-groups" id="recipeGroups"></div></div>
+  <div class="recipe-library-pane" data-recipe-pane="draughts"><div class="catalog-grid" id="draughtCatalog"></div></div>
+  <div class="recipe-library-pane" data-recipe-pane="harmony"><div class="harmony-catalog-groups" id="harmonyCatalog"></div></div>
+</div>
+
+<aside class="panel kb-detail" id="kbDetail">
+  <div class="kb-detail-empty"><span>KNOWLEDGE NODE</span><h3>Select an item</h3><p>Click any Elixir, Draught or Harmony item in the Recipe Book.</p></div>
+</aside>
+</div>
+</section>
+<section class="view" id="guide-view">
+<div class="page-head">
+<div><h3>User Guide</h3><p>Hướng dẫn sử dụng nhanh cho BDO Harmony calculator và Scan &amp; Learn.</p></div>
+</div>
+<div class="guide-grid">
+<article class="panel guide-card">
+<div class="panel-title">1 · DASHBOARD FLOW</div>
+<ol>
+<li>Nhập <strong>Harmony target</strong>.</li>
+<li>Kiểm tra <strong>Draught Need vs Stock</strong>.</li>
+<li>Qua tab <strong>Elixir Planner</strong> để nhập Green / Blue stock.</li>
+<li>Qua tab <strong>Storage</strong> để nhập nguyên liệu thô và giá Market.</li>
+<li>Xem tổng <strong>Total Cost</strong>, <strong>Cost / Harmony</strong> và <strong>Total Shortage</strong>.</li>
+</ol>
+</article>
+<article class="panel guide-card">
+<div class="panel-title">2 · SCAN &amp; LEARN</div>
+<ol>
+<li>Qua tab <strong>Scan &amp; Learn</strong> để chọn screenshot hoặc Capture cửa sổ BDO.</li>
+<li>Dùng <strong>Quick Scan+</strong> để nhận diện item rồi chạy Quantity Reader v2 trên từng slot, sau đó review ở OCR Match Preview.</li>
+<li>Dùng <strong>Add Tooltip Screenshots</strong> để bổ sung reference học từ tooltip khi cần.</li>
+<li>Nhấn <strong>Apply</strong> để cập nhật trực tiếp dữ liệu sang tab Storage.</li>
+<li>Qua tab <strong>Storage</strong> để xem Have / Need / Shortage / Price sau khi Apply.</li>
+</ol>
+</article>
+<article class="panel guide-card">
+<div class="panel-title">3 · SCREEN CAPTURE TIPS</div>
+<ul>
+<li>Chọn trực tiếp cửa sổ BDO hoặc màn hình đang chạy BDO.</li>
+<li>Freeze Frame khi Storage grid đang hiện đầy đủ.</li>
+<li>Kéo crop sát grid item để OCR/icon recognition dễ hơn.</li>
+<li>Giữ số lượng ở góc dưới icon nằm trong vùng crop.</li>
+<li>Nếu Capture Screen bị chặn trên file local, dùng START_LOCALHOST.bat.</li>
+</ul>
+</article>
+<article class="panel guide-card">
+<div class="panel-title">4 · TROUBLESHOOTING</div>
+<ul>
+<li><strong>OCR đọc sai số:</strong> crop gần hơn hoặc chụp nét hơn.</li>
+<li><strong>Nhận trùng material:</strong> tăng threshold hoặc kiểm tra lại grid columns/rows.</li>
+<li><strong>Icon giống nhau:</strong> app có thể gắn AMBIGUOUS — hãy chọn tay ở bảng preview.</li>
+<li><strong>Screen capture bị chặn:</strong> mở app bằng localhost rồi thử lại.</li>
+</ul>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<span>BDO Harmony Draught Crafting Suite · SV SEA</span>
+<span class="footer-credit">by Bí Bì Bi · BlackVN</span>
+<span>Data saved locally in your browser.</span>
+</footer>
+<div class="qty-debug-modal" hidden="" id="qtyDebugModal">
+<div class="qty-debug-backdrop" data-qty-debug-close=""></div>
+<div aria-labelledby="qtyDebugModalTitle" aria-modal="true" class="qty-debug-dialog" role="dialog">
+<div class="qty-debug-head">
+<div>
+<h3 id="qtyDebugModalTitle">Quantity OCR Debug Result</h3>
+<p id="qtyDebugModalSummary">The highlighted image will appear here after scan.</p>
+</div>
+<button class="ghost-btn" id="qtyDebugModalClose" type="button">Close</button>
+</div>
+<div class="qty-debug-body">
+<img alt="Quantity OCR debug result" id="qtyDebugModalImage"/>
+</div>
+</div>
+</div>
+</div>
+<script src="data.js"></script>
+<script src="material-library.js"></script>
+<script src="pretrained-tooltip-library.js"></script>
+<script src="pretrained-foreground-library.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</body>
+</html>

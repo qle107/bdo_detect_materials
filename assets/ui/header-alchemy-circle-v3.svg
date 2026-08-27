@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <g fill="none" stroke="#d6a64c" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="300" r="228" stroke-width="2.2" opacity=".78"/>
+    <circle cx="300" cy="300" r="188" stroke-width="1.5" opacity=".62"/>
+    <circle cx="300" cy="300" r="133" stroke-width="1.2" opacity=".52"/>
+    <circle cx="300" cy="300" r="66" stroke-width="1.1" opacity=".50"/>
+    <path d="M300 72 497 414 103 414Z" stroke-width="1.7" opacity=".64"/>
+    <path d="M300 528 103 186 497 186Z" stroke-width="1.2" opacity=".46"/>
+    <path d="M72 300h456M300 72v456" stroke-width="1" opacity=".40"/>
+    <path d="M139 139 461 461M461 139 139 461" stroke-width=".9" opacity=".28"/>
+    <g stroke-width="1.2" opacity=".60">
+      <circle cx="300" cy="72" r="9"/><circle cx="497" cy="186" r="9"/><circle cx="497" cy="414" r="9"/>
+      <circle cx="300" cy="528" r="9"/><circle cx="103" cy="414" r="9"/><circle cx="103" cy="186" r="9"/>
+    </g>
+    <g opacity=".60">
+      <path d="m300 38 8 17 18 3-13 13 3 18-16-8-16 8 3-18-13-13 18-3z"/>
+      <path d="m562 300-14 7-3 16-11-12-16 2 8-14-8-14 16 2 11-12 3 16z"/>
+      <path d="m38 300 14-7 3-16 11 12 16-2-8 14 8 14-16-2-11 12-3-16z"/>
+    </g>
+    <g stroke-width="1" opacity=".48">
+      <path d="M300 113c103 0 187 84 187 187s-84 187-187 187-187-84-187-187S197 113 300 113Z" stroke-dasharray="5 12"/>
+      <path d="M300 155c80 0 145 65 145 145s-65 145-145 145-145-65-145-145 65-145 145-145Z" stroke-dasharray="2 9"/>
+    </g>
+  </g>
+</svg>
